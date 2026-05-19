@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prediction Result</title>
+</head>
+
+<body>
+
+    <h1>Student Insights</h1>
+
+    <h2>Predicted Performance Score:</h2>
+    <p>{{ performance }}</p>
+
+    <h2>Burnout Risk:</h2>
+    <p>{{ burnout }}</p>
+
+    <h2>Recommendations:</h2>
+
+    <ul>
+        {% for rec in recommendations %}
+            <li>{{ rec }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
