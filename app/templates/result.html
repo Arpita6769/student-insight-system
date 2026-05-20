@@ -2,26 +2,117 @@
 <html>
 
 <head>
-    <title>Prediction Result</title>
+
+    <title>Student Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 
-    <h1>Student Insights</h1>
+    <div class="dashboard">
 
-    <h2>Predicted Performance Score:</h2>
-    <p>{{ performance }}</p>
+        <h1>Student Insight Dashboard</h1>
 
-    <h2>Burnout Risk:</h2>
-    <p>{{ burnout }}</p>
+        <div class="card-container">
 
-    <h2>Recommendations:</h2>
+            <div class="card">
+                <h2>Predicted Performance</h2>
+                <p>{{ performance }}</p>
+            </div>
 
-    <ul>
-        {% for rec in recommendations %}
-            <li>{{ rec }}</li>
+            <div class="card">
+                <h2>Burnout Risk</h2>
+                <p>{{ burnout }}</p>
+            </div>
+
+        </div>
+
+        <div class="recommendations">
+
+            <h2>Recommendations</h2>
+
+            <ul>
+
+                {% for rec in recommendations %}
+                    <li>{{ rec }}</li>
+                {% endfor %}
+
+            </ul>
+</div>
+<div class="recommendations">
+    <h2>Study Activity History</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Date</th>
+            <th>Study Hours</th>
+            <th>Sleep Hours</th>
+            <th>Stress Level</th>
+        </tr>
+
+        {% for row in history %}
+
+        <tr>
+
+            <td>{{ row.date }}</td>
+
+            <td>{{ row.study_hours }}</td>
+
+            <td>{{ row.sleep_hours }}</td>
+
+            <td>{{ row.stress_level }}</td>
+
+        </tr>
+
         {% endfor %}
-    </ul>
 
+    </table>
+</div>
+<div class = "recommendations">
+     <h2>Study Hours Trend</h2>
+
+    <canvas id="studyChart"></canvas>
+
+        </div>
+        <div class = "card">
+        <h2>Current Streak</h2>
+
+        <p>{{ streak }} days</p>
+            </div>
+    </div>
+<script>
+
+const ctx = document.getElementById(
+    'studyChart'
+);
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: {{ chart_dates | tojson }},
+
+        datasets: [{
+
+            label: 'Study Hours',
+
+            data: {{ chart_study_hours | tojson }},
+
+            borderWidth: 2
+
+        }]
+    }
+});
+
+</script>
 </body>
 </html>

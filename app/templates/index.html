@@ -9,6 +9,11 @@
     <h1>Student Insight System</h1>
 
     <form action="/predict" method="POST">
+        <label>Student Name:</label>
+        <input type="text" name="student_name"><br><br>
+
+        <label>Date:</label>
+        <input type="date" name="date"><br><br>
 
         <label>Study Hours:</label>
         <input type="number" step="0.1" name="study_hours"><br><br>
@@ -21,9 +26,6 @@
 
         <label>Stress Level:</label>
         <input type="number" name="stress_level"><br><br>
-
-        <label>Study Consistency:</label>
-        <input type="number" name="study_consistency"><br><br>
 
         <button type="submit">Predict</button>
 
