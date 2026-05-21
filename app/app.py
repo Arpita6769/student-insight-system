@@ -1,8 +1,10 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request , redirect , session
 import pickle
 import pandas as pd
 import os
 app = Flask(__name__)
+
+app.secret_key = "student_dashboard_secret"
 
 performance_model = pickle.load(
     open("performance_model.pkl", "rb")
@@ -39,9 +41,94 @@ def generate_recommendations(student):
 
     return recommendations
 
-@app.route("/")
-def home():
-    return render_template("index.html")
+@app.route("/register", methods=["GET", "POST"])
+
+def register():
+
+    if request.method == "POST":
+
+        full_name = request.form["full_name"]
+
+        username = request.form["username"]
+
+        password = request.form["password"]
+
+        users_file = "users.csv"
+
+        users_df = pd.read_csv(users_file)
+
+        existing_user = users_df[
+            users_df["username"] == username
+        ]
+
+        if not existing_user.empty:
+
+            return "Username already exists"
+
+        new_user = pd.DataFrame([{
+
+            "full_name": full_name,
+
+            "username": username,
+
+            "password": password
+
+        }])
+
+        updated_users = pd.concat(
+            [users_df, new_user],
+            ignore_index=True
+        )
+
+        updated_users.to_csv(
+            users_file,
+            index=False
+        )
+
+        return redirect("/")
+
+    return render_template(
+        "register.html"
+    )
+
+@app.route("/", methods=["GET", "POST"])
+
+def login():
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+
+        password = request.form["password"]
+
+        users_df = pd.read_csv(
+            "users.csv"
+        )
+
+        matched_user = users_df[
+
+            (users_df["username"] == username)
+
+            &
+
+            (users_df["password"] == password)
+
+        ]
+
+        if not matched_user.empty:
+
+            session["username"] = username
+
+            return render_template(
+                 "index.html")
+
+        else:
+
+            return "Invalid credentials"
+
+    return render_template(
+        "login.html"
+    )
 
 
 @app.route("/predict", methods=["POST"])
