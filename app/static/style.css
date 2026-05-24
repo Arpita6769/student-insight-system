@@ -57,3 +57,63 @@ ul {
 li {
     margin-bottom: 10px;
 }
+
+canvas {
+
+    max-width: 100%;
+    margin-top: 20px;
+
+}
+
+.calendar-box{
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    margin-top: 30px;
+}
+
+.calendar{
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.day-name{
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.calendar-day{
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #ececec;
+
+    font-weight: bold;
+}
+
+.studied{
+
+    background: #6c63ff;
+
+    color: white;
+}

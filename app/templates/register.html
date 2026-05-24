@@ -2,14 +2,27 @@
 <html>
 
 <head>
-    <title>Register</title>
+
+    <title>StudyPulse Register</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='auth.css') }}"
+    >
+
 </head>
 
 <body>
 
-    <h1>Register</h1>
+<div class="auth-container">
 
-    <form action="/register" method="POST">
+    <h1>StudyPulse</h1>
+
+    <p class="tagline">
+        Start your smart study journey
+    </p>
+
+    <form method="POST">
 
         <input
             type="text"
@@ -18,7 +31,12 @@
             required
         >
 
-        <br><br>
+         <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+        >
 
         <input
             type="text"
@@ -27,8 +45,6 @@
             required
         >
 
-        <br><br>
-
         <input
             type="password"
             name="password"
@@ -36,17 +52,23 @@
             required
         >
 
-        <br><br>
-
         <button type="submit">
             Register
         </button>
 
     </form>
 
-    <br>
+    <p class="link-text">
 
-    <a href="/">Already have an account?</a>
+        Already have an account?
+
+        <a href="/">
+            Login
+        </a>
+
+    </p>
+
+</div>
 
 </body>
 </html>

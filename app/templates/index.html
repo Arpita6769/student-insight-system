@@ -1,35 +1,81 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>Student Insight System</title>
+
+    <title>Add Study Entry</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='auth.css') }}"
+    >
+
 </head>
 
 <body>
 
-    <h1>Student Insight System</h1>
+<div class="auth-container">
 
-    <form action="/predict" method="POST">
-        <label>Student Name:</label>
-        <input type="text" name="student_name"><br><br>
+    <h1>StudyPulse</h1>
 
-        <label>Date:</label>
-        <input type="date" name="date"><br><br>
+    <p class="tagline">
+        Add Today's Study Activity
+    </p>
 
-        <label>Study Hours:</label>
-        <input type="number" step="0.1" name="study_hours"><br><br>
+    <form action="/add-entry" method="POST">
 
-        <label>Sleep Hours:</label>
-        <input type="number" step="0.1" name="sleep_hours"><br><br>
+        <label>Date</label>
 
-        <label>Screen Time:</label>
-        <input type="number" step="0.1" name="screen_time"><br><br>
+        <input
+            type="date"
+            name="date"
+            required
+        >
 
-        <label>Stress Level:</label>
-        <input type="number" name="stress_level"><br><br>
+        <label>Study Hours</label>
 
-        <button type="submit">Predict</button>
+        <input
+            type="number"
+            step="0.1"
+            name="study_hours"
+            required
+        >
+
+        <label>Sleep Hours</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="sleep_hours"
+            required
+        >
+
+        <label>Screen Time</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="screen_time"
+            required
+        >
+
+        <label>Stress Level (1-10)</label>
+
+        <input
+            type="number"
+            min="1"
+            max="10"
+            name="stress_level"
+            required
+        >
+
+        <button type="submit">
+            Save Entry
+        </button>
 
     </form>
+
+</div>
 
 </body>
 </html>

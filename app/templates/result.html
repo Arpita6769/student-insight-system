@@ -15,6 +15,34 @@
 
 <body>
 
+{% if no_data %}
+
+<div class="dashboard">
+
+    <h2>No study entries yet.</h2>
+
+    <a href="/entry-form">
+
+        <button>Add First Entry</button>
+
+    </a>
+
+</div>
+
+{% else %}
+
+    <a href="/entry-form">
+
+    <button>Add New Entry</button>
+
+</a>
+
+<a href="/logout">
+
+    <button>Logout</button>
+
+</a>
+
     <div class="dashboard">
 
         <h1>Student Insight Dashboard</h1>
@@ -36,7 +64,7 @@
         <div class="recommendations">
 
             <h2>Recommendations</h2>
-
+            {% if recommendations %}
             <ul>
 
                 {% for rec in recommendations %}
@@ -44,6 +72,12 @@
                 {% endfor %}
 
             </ul>
+
+            {% else %}
+
+        <p>Great job! No major issues detected.</p>
+
+{% endif %}
 </div>
 <div class="recommendations">
     <h2>Study Activity History</h2>
@@ -86,6 +120,14 @@
 
         <p>{{ streak }} days</p>
             </div>
+
+        <div class="calendar-box">
+
+    <h2>Study Consistency Calendar</h2>
+
+    <div class="calendar" id="calendar"></div>
+
+</div>
     </div>
 <script>
 
@@ -113,6 +155,96 @@ new Chart(ctx, {
     }
 });
 
+
+const studyDates = {{ study_dates | tojson }};
+
+const calendar = document.getElementById("calendar");
+
+const today = new Date();
+
+const year = today.getFullYear();
+
+const month = today.getMonth();
+
+const firstDay = new Date(year, month, 1).getDay();
+
+const daysInMonth = new Date(
+    year,
+    month + 1,
+    0
+).getDate();
+
+const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+];
+
+calendar.innerHTML += `
+<h3>
+${monthNames[month]} ${year}
+</h3>
+`;
+
+const dayNames = [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+];
+
+dayNames.forEach(day => {
+
+    calendar.innerHTML += `
+    <div class="day-name">
+        ${day}
+    </div>
+    `;
+});
+
+for(let i = 0; i < firstDay; i++) {
+
+    calendar.innerHTML += `
+    <div></div>
+    `;
+}
+
+for(let day = 1; day <= daysInMonth; day++) {
+
+    const formattedDay = String(day)
+        .padStart(2, '0');
+
+    const formattedMonth = String(month + 1)
+        .padStart(2, '0');
+
+    const fullDate =
+        `${year}-${formattedMonth}-${formattedDay}`;
+
+    let studied = studyDates.includes(fullDate);
+
+    calendar.innerHTML += `
+    <div class="
+        calendar-day
+        ${studied ? 'studied' : ''}
+    ">
+        ${day}
+    </div>
+    `;
+}
+
 </script>
+{% endif %}
 </body>
 </html>
